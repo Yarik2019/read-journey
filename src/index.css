@@ -1,0 +1,88 @@
+/* Arial scaled to Geologica's metrics: no text jump when the web font arrives. */
+@font-face {
+  font-family: "Geologica Fallback";
+  font-weight: 100 500;
+  src: local("Arial");
+  size-adjust: 109%;
+  ascent-override: 90%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geologica Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial");
+  size-adjust: 104.8%;
+  ascent-override: 93.5%;
+  descent-override: 26.7%;
+  line-gap-override: 0%;
+}
+
+/* Read Journey palette from Figma, mapped onto the KodaJetic tokens. */
+:root {
+  --kj-layer-ground: #141414;
+  --kj-layer-base: #1f1f1f;
+  --kj-layer-float: var(--kj-layer-base);
+  --kj-layer-lift: #262626;
+  --kj-layer-invert: #f9f9f9;
+  --kj-ink-strong: #f9f9f9;
+  --kj-ink-soft: #686868;
+  --kj-ink-invert: #1f1f1f;
+  --kj-ink-danger: #ff5c68;
+  --kj-glyph-soft: var(--kj-ink-soft);
+  --kj-glyph-success: #30b94d;
+  --kj-signal-success-fill: var(--kj-glyph-success);
+  --kj-edge-faint: rgb(249 249 249 / 20%);
+  --kj-edge-off: var(--kj-edge-faint);
+  --kj-edge-focus: #4f92f7;
+  --kj-nav-indicator: #4f92f7;
+  --kj-action-neutral-edge: var(--kj-edge-faint);
+  --kj-ref-font-family-primary:
+    "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+
+  /* Fields */
+  --kj-input-layer: var(--kj-layer-lift);
+  --kj-input-affix: var(--kj-ink-soft);
+  --kj-input-padding-x: var(--kj-space-15);
+  --kj-field-ink-hint: var(--kj-ink-strong);
+
+  /* Keeps the width the same on pages with and without a scrollbar. */
+  scrollbar-gutter: stable;
+}
+
+/* Everything else is KodaJetic utility classes in the components.
+   Below is only what they cannot express: pseudo-elements, SVG and the inner focus ring. */
+
+/* Inside the card: the carousel track would clip an outer ring. */
+.kj-book-link:focus-visible {
+  outline-offset: calc(-1 * var(--kj-focus-width));
+}
+
+/* The line that joins the days: down the middle of the 15 px markers. */
+.kj-diary-day::before {
+  position: absolute;
+  inset-block: var(--kj-space-20) calc(-1 * var(--kj-space-20));
+  inset-inline-start: calc(
+    (var(--kj-space-15) - var(--kj-edge-width-thick)) / 2
+  );
+  inline-size: var(--kj-edge-width-thick);
+  background: var(--kj-layer-base);
+  content: "";
+}
+
+.kj-diary-day:last-child::before {
+  inset-block-end: 0;
+}
+
+.kj-diary-date::before {
+  inline-size: var(--kj-space-15);
+  block-size: var(--kj-space-15);
+  border: var(--kj-space-5) solid currentColor;
+  border-radius: var(--kj-shape-corner-xs);
+  content: "";
+}
+
+.kj-stats-ring .kj-progress-ring__arc {
+  stroke-linecap: round;
+}
